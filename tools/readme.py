@@ -7,7 +7,6 @@ SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "../projeto-site")
 ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO = "https://celiopedro.is-a.dev"
 LINKEDIN = "https://www.linkedin.com/in/c%C3%A9lio-pedro-s%C3%A1-463268257/"
-PRIVATE = {"pirate"}  # source repo not public
 
 page = (SITE / "index.html").read_text(encoding="utf-8")
 text = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -23,14 +22,14 @@ for n, m in enumerate(re.finditer(r'<li class="wk-item" id="(\w+)".*?</li>', pag
     stack = text(get(r"<dt>Stack</dt><dd>(.*?)</dd>")).replace(", ", " · ")
     desc = text(get(r'<p class="wk-desc"[^>]*>(.*?)</p>'))
     live = get(r'wk-cta" href="([^"]+)')
-    src = get(r'wk-repo mono" href="([^"]+)')
+    src = re.search(r'wk-repo mono" href="([^"]+)', b)  # none: the card says "Private source"
     alt = html.unescape(get(r'class="wk-poster"[^>]*alt="([^"]+)"'))
     image = f'<a href="{live}"><img src="assets/work/{slug}.webp" width="100%" alt="{html.escape(alt)}"></a>'
     info = (f'<img src="assets/work/{slug}-logo.png" width="28" height="28" alt=""><br>\n'
             f'<sub><code>FIG. {n:02d}</code></sub>\n<h3>{html.escape(title)}</h3>\n'
             f'<sub>{html.escape(kind.upper())} · <b>{html.escape(note.upper())}</b></sub>\n'
             f'<p>{html.escape(desc)}</p>\n<sub>{html.escape(stack)}</sub>\n'
-            f'<p><a href="{live}"><b>Visit live ↗︎</b></a> &nbsp;·&nbsp; ' + ('<sub>PRIVATE SOURCE</sub>' if slug in PRIVATE else f'<a href="{src}">Source</a>') + '</p>')
+            f'<p><a href="{live}"><b>Visit live ↗︎</b></a> &nbsp;·&nbsp; ' + ('<sub>PRIVATE SOURCE</sub>' if not src else f'<a href="{src.group(1)}">Source</a>') + '</p>')
     # alternate the picture side, as the site does
     cells = (f'<td width="55%">{image}</td>\n<td width="45%">\n{info}\n</td>', f'<td width="45%">\n{info}\n</td>\n<td width="55%">{image}</td>')[(n - 1) % 2]
     rows.append(f"<tr>\n{cells}\n</tr>")

@@ -73,6 +73,18 @@
 <p><a href="https://celiopedro.github.io/FrontStickMind/"><b>Visit live ↗︎</b></a> &nbsp;·&nbsp; <a href="https://github.com/CelioPedro/FrontStickMind">Source</a></p>
 </td>
 </tr>
+<tr>
+<td width="45%">
+<img src="assets/work/globalreuse-logo.png" width="28" height="28" alt=""><br>
+<sub><code>FIG. 06</code></sub>
+<h3>Global Reuse</h3>
+<sub>ASSET RECOVERY · <b>PROTOTYPE</b></sub>
+<p>A site for a company that buys and recycles used machines, idle stock and IT assets: a branded intro, a scroll-driven 3D tour of the recycling cycle in eight stations, and a two-step quote form.</p>
+<sub>JavaScript · Three.js · GSAP · Lenis</sub>
+<p><a href="https://celiopedro.github.io/Global/globalreuse-proto/"><b>Visit live ↗︎</b></a> &nbsp;·&nbsp; <a href="https://github.com/CelioPedro/Global">Source</a></p>
+</td>
+<td width="55%"><a href="https://celiopedro.github.io/Global/globalreuse-proto/"><img src="assets/work/globalreuse.webp" width="100%" alt="Global Reuse on a laptop and a phone: a 3D scene of the recycling cycle with a branded truck"></a></td>
+</tr>
 </table>
 
 <br>

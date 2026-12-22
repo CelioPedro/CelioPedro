@@ -253,7 +253,7 @@ def stack():
 
 if __name__ == "__main__":
     print("header", header(), "bytes")
-    strip("work.svg", "04 / WORK", "SELECTED WORK", "FIG. 01–05")
+    strip("work.svg", "04 / WORK", "SELECTED WORK", "FIG. 01–06")
     strip("stack-title.svg", "05 / STACK", "TOOLS I SHIP WITH", "T/01–12")
     strip("contact.svg", "08 / CONTACT", "LET’S BUILD SOMETHING", "BRAZIL — REMOTE")
     stack()
